@@ -43,14 +43,26 @@ The first eight chapters use Python's standard library. Flask is required for Ch
 
 For the AWS bonus, use a practice account, check the active identity and Region, protect your credentials and review any potential charges. The accompanying scripts do not automatically create AWS resources merely by being cloned.
 
+## Where commands run
+
+- **Quick Start and Chapters 1–6:** a browser Python editor, Codespaces terminal or a local terminal. Chapter 6 needs interactive input for one exercise.
+- **Chapters 7–8:** Codespaces or local Python with writable project files and persistent state during the exercise.
+- **Chapter 9:** Codespaces or your own computer; Flask needs a running development server and writable SQLite database.
+- **Chapter 10:** Codespaces or local Python with scikit-learn. No AWS account or GPU needed.
+- **Optional AWS bonus:** your authorised local workstation only; confirm identity, Region and dedicated bucket before the upload/delete steps.
+
+All chapter guides start at the repository root. Run commands in the terminal, not the Python `>>>` prompt. Lines starting with `#` explain what a command does; if using Windows Command Prompt, enter only the command lines. In Codespaces or an activated local virtual environment use `python`. Return to the root with `cd ..` after a chapter. Downloaded ZIP folders may end in `-main`; use the actual extracted folder.
+
 ## Getting started
 
-**Option 1 — Run in the browser:** [Open this repository in GitHub Codespaces](https://codespaces.new/vebai/learn-python-in-10-minutes). Open its terminal and run the Quick Start example.
+**Option 1 — Browser first:** for the short examples, use the Python editor recommended in the book and copy the complete listing from the chapter folder. For the full multi-file exercises, [open this repository in GitHub Codespaces](https://codespaces.new/vebai/learn-python-in-10-minutes). Open its terminal and run the Quick Start example.
 
 **Option 2 — Run locally:** Clone the repository with Git, or use **Code → Download ZIP** on GitHub and extract it.
 
 ```bash
+# Download the companion examples.
 git clone https://github.com/vebai/learn-python-in-10-minutes.git
+# Enter the cloned repository root.
 cd learn-python-in-10-minutes
 ```
 
@@ -62,38 +74,51 @@ If you downloaded the ZIP, open a terminal in the extracted folder instead. Then
 
 Choose **Open in GitHub Codespaces** above and create a codespace. The environment provides Python 3.12, Flask and scikit-learn for Chapters 1–10. Codespaces availability and usage limits depend on your GitHub account.
 
-Open a terminal and try:
+Open a terminal at the repository root and try:
 
 ```bash
+# Enter the Quick Start folder.
 cd quick-start
+# Run the greeting.
 python hello.py
+# Return to the repository root.
+cd ..
 ```
 
 ## Set up on your computer
 
-Install Python 3. Open Terminal (macOS) or Command Prompt (Windows) in the repository folder.
+Install a supported Python 3.10–3.13 release. Open Terminal (macOS) or Command Prompt (Windows) in the repository folder.
 
 **macOS**
 
 ```bash
+# Create an isolated Python environment in the root.
 python3 -m venv .venv
+# Activate it for this terminal session.
 source .venv/bin/activate
+# Optional until Chapter 9: install Flask.
 python -m pip install -r requirements.txt
 ```
 
 **Windows — Command Prompt**
 
 ```bat
+REM Create an isolated Python environment.
 py -3 -m venv .venv
+REM Activate it in Command Prompt.
 .venv\Scripts\activate.bat
+REM Optional until Chapter 9: install Flask.
 python -m pip install -r requirements.txt
 ```
 
 **Windows — PowerShell**
 
 ```powershell
+# Create an isolated Python environment.
 py -3 -m venv .venv
+# Activate it in PowerShell.
 .\.venv\Scripts\Activate.ps1
+# Optional until Chapter 9: install Flask.
 python -m pip install -r requirements.txt
 ```
 
@@ -102,7 +127,9 @@ If PowerShell prevents script activation under your organisation's policy, use t
 Chapters 1–8 use the Python standard library and need no extra packages. The installation above prepares Flask for Chapter 9. When you reach Chapter 10 or the optional AWS bonus:
 
 ```bash
+# Install scikit-learn for Chapter 10 only when needed.
 python -m pip install scikit-learn
+# Install boto3 only for the optional AWS bonus.
 python -m pip install boto3
 ```
 
@@ -112,20 +139,20 @@ Install just the package needed for your chapter, or install both later using `p
 
 | Reading section | Directory | Main program |
 |---|---|---|
-| Quick Start and local setup | [`quick-start/`](quick-start/) | [`hello.py`](quick-start/hello.py) |
-| Chapter 1: Data | [`chapter-01-data/`](chapter-01-data/) | [`salary.py`](chapter-01-data/salary.py) |
-| Chapter 2: Collections | [`chapter-02-collections/`](chapter-02-collections/) | [`directory.py`](chapter-02-collections/directory.py) |
-| Chapter 3: Decisions and loops | [`chapter-03-decisions/`](chapter-03-decisions/) | [`filter_employees.py`](chapter-03-decisions/filter_employees.py) |
-| Chapter 4: Functions | [`chapter-04-functions/`](chapter-04-functions/) | [`salary_functions.py`](chapter-04-functions/salary_functions.py) |
-| Chapter 5: Modules and objects | [`chapter-05-modules-objects/`](chapter-05-modules-objects/) | [`modules_and_objects.py`](chapter-05-modules-objects/modules_and_objects.py) |
-| Chapter 6: Errors | [`chapter-06-errors/`](chapter-06-errors/) | [`safe_salary.py`](chapter-06-errors/safe_salary.py) |
-| Chapter 7: Files and JSON | [`chapter-07-files-json/`](chapter-07-files-json/) | [`save_employees.py`](chapter-07-files-json/save_employees.py) |
-| Chapter 8: SQLite | [`chapter-08-sqlite/`](chapter-08-sqlite/) | [`employee_database.py`](chapter-08-sqlite/employee_database.py) |
-| Chapter 9: Flask web API | [`chapter-09-flask/`](chapter-09-flask/) | [`init_db.py`](chapter-09-flask/init_db.py), then [`app.py`](chapter-09-flask/app.py) |
-| Chapter 10: AI model | [`chapter-10-ai/`](chapter-10-ai/) | [`first_ai_model.py`](chapter-10-ai/first_ai_model.py) |
-| Optional AWS bonus | [`bonus-aws-s3/`](bonus-aws-s3/) | [`upload_to_s3.py`](bonus-aws-s3/upload_to_s3.py), then [`cleanup_s3.py`](bonus-aws-s3/cleanup_s3.py) |
+| Quick Start and local setup | [`quick-start/`](quick-start/README.md) | [`hello.py`](quick-start/hello.py) |
+| Chapter 1: Data | [`chapter-01-data/`](chapter-01-data/README.md) | [`salary.py`](chapter-01-data/salary.py) |
+| Chapter 2: Collections | [`chapter-02-collections/`](chapter-02-collections/README.md) | [`directory.py`](chapter-02-collections/directory.py) |
+| Chapter 3: Decisions and loops | [`chapter-03-decisions/`](chapter-03-decisions/README.md) | [`filter_employees.py`](chapter-03-decisions/filter_employees.py) |
+| Chapter 4: Functions | [`chapter-04-functions/`](chapter-04-functions/README.md) | [`salary_functions.py`](chapter-04-functions/salary_functions.py) |
+| Chapter 5: Modules and objects | [`chapter-05-modules-objects/`](chapter-05-modules-objects/README.md) | [`modules_and_objects.py`](chapter-05-modules-objects/modules_and_objects.py) |
+| Chapter 6: Errors | [`chapter-06-errors/`](chapter-06-errors/README.md) | [`safe_salary.py`](chapter-06-errors/safe_salary.py) |
+| Chapter 7: Files and JSON | [`chapter-07-files-json/`](chapter-07-files-json/README.md) | [`save_employees.py`](chapter-07-files-json/save_employees.py) |
+| Chapter 8: SQLite | [`chapter-08-sqlite/`](chapter-08-sqlite/README.md) | [`employee_database.py`](chapter-08-sqlite/employee_database.py) |
+| Chapter 9: Flask web API | [`chapter-09-flask/`](chapter-09-flask/README.md) | [`init_db.py`](chapter-09-flask/init_db.py), then [`app.py`](chapter-09-flask/app.py) |
+| Chapter 10: AI model | [`chapter-10-ai/`](chapter-10-ai/README.md) | [`first_ai_model.py`](chapter-10-ai/first_ai_model.py) |
+| Optional AWS bonus | [`bonus-aws-s3/`](bonus-aws-s3/README.md) | [`upload_to_s3.py`](bonus-aws-s3/upload_to_s3.py), then [`cleanup_s3.py`](bonus-aws-s3/cleanup_s3.py) |
 
-Each directory includes a chapter README and an `additional-excerpts.md` page for smaller examples, commands and expected output. For example, run `cd chapter-01-data` followed by `python salary.py`.
+Click a chapter guide for its objective, prerequisites, command explanations, expected output, troubleshooting and next steps. The separate `additional-excerpts.md` preserves the book's excerpt and output sequence. Some snippets depend on earlier examples; do not paste output as code.
 
 ## Repository structure
 
@@ -152,13 +179,20 @@ learn-python-in-10-minutes/
 
 ## Verify your examples
 
-After installing Flask and scikit-learn, run this from the repository root:
+See [validation evidence](docs/validation.md) for the scope and limitations of observed checks.
+
+After installing Flask and scikit-learn, run this from the repository root (no cloud access required):
 
 ```bash
+# Run the offline automated example checks, including the Flask test client.
 python -m unittest discover -s tests -v
 ```
 
 GitHub Actions checks the examples on Python 3.10, 3.11, 3.12 and 3.13. The tests use temporary data and do not contact AWS. One Chapter 6 program deliberately raises an error as part of the lesson.
+
+## Troubleshooting
+
+See [troubleshooting by symptom](docs/troubleshooting.md) if a command, file, dependency or server fails. Check what happened before retrying or deleting generated data.
 
 ## Optional AWS bonus
 
